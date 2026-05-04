@@ -28,7 +28,10 @@ The design successfully fit into a highly optimized physical footprint while mee
 | **Total Leakage Power**| 1.9142 mW | **1.885 mW** |
 
 ![Amoeba Layout](audioport_layout_amoeba.png)
+*Figure 1: Amoeba view in Cadence Innovus demonstrating hierarchical module grouping and floorplanning.*
+
 ![Physical Layout](audioport_layout_physical.png)
+*Figure 2: Final physical silicon layout displaying placed standard cells and routed metal layers.*
 
 ### 2. Clock Tree Synthesis (CTS) & Logic Equivalence
 The physical clock tree was successfully routed and balanced to prevent timing failures. Synopsys Formality mathematically proved that the physical routing introduced 0 logic errors.
@@ -37,7 +40,10 @@ The physical clock tree was successfully routed and balanced to prevent timing f
 * **Logic Equivalence (LEC):** SUCCEEDED (11,994 passing points, 0 failures).
 
 ![Clock Tree Structure](audioport_clocktree_structure.png)
+*Figure 3: Visualization of the balanced clock tree synthesis across the physical layout.*
+
 ![Formality Equivalence Check](RTL_vs_gate_equivalence_successful.png)
+*Figure 4: Synopsys Formality report proving 100% logic equivalence between the synthesized netlist and physical layout.*
 
 ### 3. Timing and Power Analysis
 PrimePower analyzed a steady-state VCD simulation. While average power is exceptionally low, the tool successfully captured the maximum dynamic power spike caused by the DSP's combinational logic calculating new audio samples.
@@ -50,7 +56,10 @@ PrimePower analyzed a steady-state VCD simulation. While average power is except
 | **Primary Peak Power Source** | `dsp_unit` (154.0 mW of the spike) |
 
 ![PrimeTime STA](audioport_sta_wave_setup_clk.png)
+*Figure 5: Synopsys PrimeTime histogram and waveform confirming a comfortable setup slack of +10.48 ns on the critical path.*
+
 ![Peak Power Waveform](audioport_peakpower.png)
+*Figure 6: Synopsys PrimePower waveform capturing the instantaneous 156.2 mW dynamic power spike during a DSP calculation cycle.*
 
 ### 4. ATPG & Testability
 The inserted scan chains successfully allowed TetraMAX to generate test patterns, achieving exceptional fault coverage across the chip.
@@ -62,20 +71,28 @@ The inserted scan chains successfully allowed TetraMAX to generate test patterns
 | **Not Detected (ND) Faults** | 1,424 (Primarily deep in the DSP logic) |
 
 ![Clock Gating Schematic](audioport_clock_gating_schematic.png)
+*Figure 7: Schematic representation of the power-saving clock gating logic implemented in the design.*
+
 ![Post Layout Design Summary](Post_Layout_Design.png)
+*Figure 8: Top-level architectural overview of the finalized Post-Layout implementation.*
+
+## 📄 Comprehensive Project Report
+This repository represents the final week of a comprehensive 16-week ASIC design and verification project. For a complete, in-depth technical review of the entire system architecture, RTL development, UVM verification, and physical implementation, the final project report has been attached.
+
+🔗 **[View Full Project Report: DT3_Final_Submission_Arafat_Miah_2512200.pdf](DT3_Final_Submission_Arafat_Miah_2512200.pdf)**
 
 ## 📂 Repository Files
-*(Note: Final project reports and raw images are included for deep technical review).*
+*(Note: Raw images and documents are included for deep technical review).*
 
-* `audioport_layout_amoeba.png` - Visual grouping of the hierarchical modules in Innovus.
+* `audioport_layout_amoeba.png` - Visual grouping of the hierarchical modules.
 * `audioport_layout_physical.png` - Final routed standard-cell silicon layout.
-* `audioport_clocktree_structure.png` - Visualization of the balanced clock tree synthesis.
-* `RTL_vs_gate_equivalence_successful.png` - Proof of 0 logic failures during physical routing via Formality.
-* `audioport_sta_wave_setup_clk.png` - PrimeTime waveform of the critical timing path showing +10.48ns slack.
-* `audioport_peakpower.png` - PrimePower waveform capturing the 156.2mW DSP power spike.
-* `audioport_clock_gating_schematic.png` - Schematic of the power-saving clock gating logic.
-* `Post_Layout_Design.png` - Top-level overview of the final physical design blocks.
-* `DT3_Final_Submission_Arafat_Miah_2512200.pdf` - The complete, comprehensive 16-week laboratory project report.
+* `audioport_clocktree_structure.png` - Visualization of the balanced clock tree.
+* `RTL_vs_gate_equivalence_successful.png` - Proof of 0 logic failures via Formality.
+* `audioport_sta_wave_setup_clk.png` - PrimeTime waveform of the critical timing path.
+* `audioport_peakpower.png` - PrimePower waveform capturing the DSP power spike.
+* `audioport_clock_gating_schematic.png` - Schematic of the clock gating logic.
+* `Post_Layout_Design.png` - Top-level overview of the final design blocks.
+* `DT3_Final_Submission_Arafat_Miah_2512200.pdf` - The complete 16-week laboratory project report.
 
 ## 🧠 What I Learned This Week
 
@@ -95,4 +112,5 @@ Any reuse should be for learning or professional evaluation only.
 
 ## Author
 **Arafat Miah,**  
-Digital Design
+Master of Science Student, Electronics  
+University of Oulu
