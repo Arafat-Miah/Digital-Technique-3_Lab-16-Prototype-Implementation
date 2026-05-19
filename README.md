@@ -112,5 +112,5 @@ Any reuse should be for learning or professional evaluation only.
 
 ## Author
 **Arafat Miah,**  
-Master of Science Student, Electronics  
+Master Student in Electronics  
 University of Oulu
